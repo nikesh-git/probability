@@ -29,24 +29,24 @@
 
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand-title">
-        <span class="brand-eyebrow">Self-Paced Interactive Coursework</span>
-        <h1>Foundations &amp; Interpretations of Probability</h1>
-      </div>
-      <div class="header-controls">
-        <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
-          <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
-          <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
-          <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
-          <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
-          <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
-          <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
-        </nav>
+      <div class="header-brand-group">
         <button type="button" class="btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
           <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true"></span>
           <span id="theme-toggle-label">Dark</span>
         </button>
+        <div class="brand-title">
+          <span class="brand-eyebrow">Self-Paced Interactive Coursework</span>
+          <h1>Foundations &amp; Interpretations of Probability</h1>
+        </div>
       </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
+        <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
+        <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
+        <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
+        <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
+        <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
+        <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
+      </nav>
     </div>
     <div class="progress-strip">
       <div class="progress-strip-inner">
@@ -205,6 +205,35 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Independent Events: Definition &amp; Mathematical Meaning</h3>
+        <p class="card-subtitle">
+          Two events <span class="math">A</span> and <span class="math">B</span> are <strong>statistically independent</strong> when learning that one occurred gives zero new information about whether the other occurred.
+        </p>
+
+        <div class="math-block">
+          <div><span class="math">P(A &cap; B) = P(A) &middot; P(B)</span></div>
+          <div class="axiom-subnote">
+            Equivalently, when <span class="math">P(B) &gt; 0</span>:
+            <span class="math">P(A | B) = </span>
+            <span class="frac"><span class="math">P(A &cap; B)</span><span class="math">P(B)</span></span>
+            <span class="math"> = P(A)</span>
+            &nbsp;&nbsp;(and <span class="math">P(B | A) = P(B)</span> when <span class="math">P(A) &gt; 0</span>)
+          </div>
+        </div>
+
+        <div class="grid-2-compact">
+          <div class="callout callout-grid-item">
+            <strong>What it means mathematically</strong><br>
+            Conditioning on <span class="math">B</span> shrinks the sample space from <span class="math">&Omega;</span> to <span class="math">B</span>, yet <span class="math">A</span>'s share inside <span class="math">B</span> stays identical to its overall share <span class="math">P(A)</span> in <span class="math">&Omega;</span>. Joint probabilities factor cleanly into a product—the exact rule used to multiply repeated-trial likelihoods (such as fair coin flips or conditionally independent sensor scans).
+          </div>
+          <div class="callout callout-warn callout-grid-item">
+            <strong>Independent &ne; Disjoint (Mutually Exclusive)</strong><br>
+            If <span class="math">P(A) &gt; 0</span> and <span class="math">P(B) &gt; 0</span>, disjoint events (<span class="math">P(A &cap; B) = 0</span>) are actually <em>maximally dependent</em>: knowing <span class="math">B</span> occurred forces <span class="math">P(A | B) = 0 &ne; P(A)</span>. Independent events with positive probability must overlap by <span class="math">P(A) &middot; P(B)</span>—compare <strong>Make Disjoint</strong> and <strong>Make Independent</strong> in the explorer below.
+          </div>
         </div>
       </div>
 
