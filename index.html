@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability Across Interpretations — Interactive Coursework</title>
+  <meta name="description" content="Self-paced interactive Probability coursework covering Kolmogorov's axioms, the four philosophical schools, Bayesian coin & diagnostic updating, prior washing, MCMC sampling, and assessment.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/math.js"></script>
+  <script defer src="js/modules.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <span class="brand-eyebrow">Self-Paced Interactive Coursework</span>
+        <h1>Foundations &amp; Interpretations of Probability</h1>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
+        <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
+        <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
+        <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
+        <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
+        <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
+        <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
+      </nav>
+    </div>
+    <div class="progress-strip">
+      <div class="progress-strip-inner">
+        <div class="progress-metrics" id="study-progress-text" aria-live="polite">
+          <span>Modules visited: <strong>0/5</strong></span>
+          <span class="progress-sep" aria-hidden="true">&middot;</span>
+          <span>Assessment: <strong>0/4</strong></span>
+        </div>
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar-fill" id="study-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section id="panel-overview" class="module-panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="module-hero">
+        <span class="module-tag">Course Roadmap</span>
+        <h2>One Mathematical Grammar, Four Philosophical Lenses</h2>
+        <p>
+          Every school of probability obeys the exact same foundational equations, yet they disagree sharply on what probability means in the real world—from symmetric dice (Laplacian) and infinite lab trials (Frequentist) to physical tendencies (Propensity) and dynamically updated belief (Bayesian).
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="roadmap-track">
+          <h4>Track A: Rapid Conceptual Mastery (~2.5 hrs)</h4>
+          <p>
+            Focus on <strong>Modules 1, 2, and 3</strong> to lock in Kolmogorov's rules, contrast Bayesian vs. Frequentist reasoning on the 3-Heads coin problem, and complete Questions 1–2 in the Assessment.
+          </p>
+        </div>
+        <div class="roadmap-track">
+          <h4>Track B: Engineering Diagnostics, A/B Testing &amp; ML (~5 hrs)</h4>
+          <p>
+            Work through <strong>all 5 modules</strong>, experiment with sequential fault alerts in Module 3, explore MCMC random-walk sampling and prior washing in Module 4, and complete all four assessment problems.
+          </p>
+        </div>
+      </div>
+
+      <div class="card card-spaced">
+        <h3>Curriculum Syllabus</h3>
+        <div class="table-wrap">
+          <table class="table-nowrap-first">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Core Focus</th>
+                <th>Interactive Lab / Tool</th>
+                <th>Target Learning Outcome</th>
+                <th>Est. Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 1</strong></td>
+                <td>Kolmogorov's Axioms</td>
+                <td>Sample-Space &amp; Conditional Explorer</td>
+                <td>Understand why rival schools agree on core algebraic rules</td>
+                <td>30 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Module 2</strong></td>
+                <td>Laplacian, Frequentist, Propensity, Bayesian</td>
+                <td>Real-World Scenario Lens Switcher</td>
+                <td>Know what probability means under each school and when each breaks down</td>
+                <td>60 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Module 3</strong></td>
+                <td>Coin Flips &amp; Bayes' Theorem</td>
+                <td>Live Coin Simulator &amp; Sequential Fault Scanner</td>
+                <td>Compute sequential posteriors from priors and likelihoods</td>
+                <td>60 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Module 4</strong></td>
+                <td>Flat Priors, MCMC &amp; Pitfalls</td>
+                <td>Prior-Washing Visualizer &amp; MCMC Sampler</td>
+                <td>See how modern compute bypasses intractable integrals—and where domain experts still matter</td>
+                <td>45 mins</td>
+              </tr>
+              <tr>
+                <td><strong>Module 5</strong></td>
+                <td>Coursework Assessment</td>
+                <td>Interactive Self-Check Quiz</td>
+                <td>Verify conceptual selection and quantitative Bayesian updating</td>
+                <td>45 mins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer-nav module-footer-end">
+          <button type="button" class="btn btn-primary" data-goto="mod1">Start Module 1: Universal Axioms &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section id="panel-mod1" class="module-panel" role="tabpanel" aria-labelledby="tab-mod1" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Module 1 of 5</span>
+        <h2>The Universal Mathematical Foundation</h2>
+        <p>
+          Before philosophies diverge on <em>what</em> probability represents, nearly every statistician agrees on <em>how</em> probabilities behave mathematically. Formalized by Andrey Kolmogorov in 1933, three axioms act as the shared grammar across all schools.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Kolmogorov's Three Axioms &amp; Conditional Bridge</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule / Axiom</th>
+                <th>Mathematical Form</th>
+                <th>Plain-English Meaning</th>
+                <th>Sanity Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Non-Negativity</strong></td>
+                <td><span class="math">P(A) &ge; 0</span></td>
+                <td>No event can have a negative chance of occurring.</td>
+                <td>A &minus;10% chance of rain is mathematically invalid.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Normalization</strong></td>
+                <td><span class="math">P(&Omega;) = 1</span></td>
+                <td>Across the entire sample space <span class="math">&Omega;</span>, <em>something</em> must occur (100%).</td>
+                <td>Probabilities of all mutually exclusive outcomes sum to 1.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Additivity</strong></td>
+                <td>
+                  <span class="math">P(A &cup; B) = P(A) + P(B)</span> <em>(if disjoint)</em>
+                  <div class="axiom-subnote">
+                    Countable form: <span class="math">P(&cup;<sub>i=1</sub><sup>&infin;</sup> A<sub>i</sub>) = &Sigma;<sub>i=1</sub><sup>&infin;</sup> P(A<sub>i</sub>)</span> for pairwise disjoint <span class="math">A<sub>i</sub></span>
+                  </div>
+                </td>
+                <td>For mutually exclusive events, total probability equals the sum of parts (generalizing to countably infinite disjoint sequences).</td>
+                <td>Rolling a 1 or 2 on a fair die is <span class="mono">1/6 + 1/6 = 2/6</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Conditional Probability</strong></td>
+                <td>
+                  <span class="math">P(A | B) = </span>
+                  <span class="frac"><span class="math">P(A &cap; B)</span><span class="math">P(B)</span></span>
+                </td>
+                <td>Probability of <span class="math">A</span> restricted to scenarios where <span class="math">B</span> has already occurred.</td>
+                <td>Forms the algebraic bridge directly to Bayes' Theorem.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Explorer: Additivity &amp; Conditional Restriction</h3>
+        <p class="card-subtitle">Adjust Event A, Event B, and their overlap inside Sample Space &Omega; (= 100%) to verify Kolmogorov's rules and see how conditioning restricts the denominator.</p>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="ax-pa">
+                <span>Probability <span class="math">P(A)</span></span>
+                <span class="control-val" id="ax-pa-val">0.40</span>
+              </label>
+              <input type="range" id="ax-pa" min="0.05" max="0.75" step="0.05" value="0.40">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="ax-pb">
+                <span>Probability <span class="math">P(B)</span></span>
+                <span class="control-val" id="ax-pb-val">0.35</span>
+              </label>
+              <input type="range" id="ax-pb" min="0.05" max="0.75" step="0.05" value="0.35">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="ax-pab">
+                <span>Overlap <span class="math">P(A &cap; B)</span></span>
+                <span class="control-val" id="ax-pab-val">0.15</span>
+              </label>
+              <input type="range" id="ax-pab" min="0" max="0.35" step="0.0025" value="0.15">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-chip" id="ax-make-disjoint">Make Disjoint (P(A&cap;B) = 0)</button>
+              <button type="button" class="btn btn-chip" id="ax-make-indep">Make Independent (P(A)&middot;P(B))</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <svg id="axiom-svg" viewBox="0 0 560 200" aria-label="Sample Space Proportional Bar"></svg>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Only A</span>
+                <span class="legend-item"><span class="legend-swatch swatch-teal"></span>Overlap A &cap; B</span>
+                <span class="legend-item"><span class="legend-swatch swatch-amber"></span>Only B</span>
+                <span class="legend-item"><span class="legend-swatch swatch-slate"></span>Neither (Complement)</span>
+              </div>
+            </div>
+
+            <div class="grid-2-tight">
+              <div class="readout-box">
+                <div class="readout-label">General Addition Rule</div>
+                <div class="readout-value" id="ax-union-readout">P(A &cup; B) = 0.60</div>
+                <div class="readout-detail" id="ax-union-formula">0.40 + 0.35 &minus; 0.15 (Disjoint: No)</div>
+              </div>
+              <div class="readout-box">
+                <div class="readout-label">Conditional Probability</div>
+                <div class="readout-value" id="ax-cond-readout">P(A | B) = 42.9%</div>
+                <div class="readout-detail" id="ax-cond-formula">P(A &cap; B) / P(B) = 0.15 / 0.35</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="overview">&larr; Course Overview</button>
+          <button type="button" class="btn btn-primary" data-goto="mod2">Next: Module 2 — Four Interpretations &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section id="panel-mod2" class="module-panel" role="tabpanel" aria-labelledby="tab-mod2" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Module 2 of 5</span>
+        <h2>The Four Interpretations of Probability</h2>
+        <p>
+          While the equations stay identical, the four major schools of thought disagree on <strong>where initial probabilities come from</strong>, whether parameters can have probability distributions, and what types of events are valid to measure.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <div class="school-card school-laplace">
+          <span class="school-meta">Laplace &bull; Cardano</span>
+          <h4>Classical (Laplacian)</h4>
+          <p class="school-body">
+            Defines probability by dividing favorable outcomes by total <strong>equally likely</strong> outcomes (<span class="math">k / N</span>) via physical symmetry (e.g., <span class="mono">1/6</span> on a fair die).
+          </p>
+          <div class="school-warn">
+            <strong>Breaks down:</strong> When outcomes are asymmetric (warped coins, weather, system faults).
+          </div>
+        </div>
+
+        <div class="school-card school-freq">
+          <span class="school-meta">Fisher &bull; Neyman &bull; Pearson</span>
+          <h4>Frequentist</h4>
+          <p class="school-body">
+            Defines probability as the <strong>long-run relative frequency</strong> of an event if an identical experiment is repeated infinitely (<span class="math">N &rarr; &infin;</span>).
+          </p>
+          <div class="school-warn">
+            <strong>Breaks down:</strong> On unique, one-time events ("Will it rain tomorrow?" cannot be repeated infinitely).
+          </div>
+        </div>
+
+        <div class="school-card school-prop">
+          <span class="school-meta">Karl Popper</span>
+          <h4>Propensity</h4>
+          <p class="school-body">
+            Views probability as an <strong>inherent physical disposition</strong> or causal tendency built into an object or system, even if observed only once.
+          </p>
+          <div class="school-warn">
+            <strong>Breaks down:</strong> When uncertainty stems from incomplete human knowledge rather than physics.
+          </div>
+        </div>
+
+        <div class="school-card school-bayes">
+          <span class="school-meta">Bayes &bull; Laplace &bull; de Finetti</span>
+          <h4>Bayesian (Epistemic)</h4>
+          <p class="school-body">
+            Treats probability as a rational <strong>degree of belief or confidence</strong> given current knowledge (prior), dynamically updated as evidence arrives (posterior).
+          </p>
+          <div class="school-warn">
+            <strong>Watch out for:</strong> Flawed priors when sample sizes are tiny (<span class="math">N &lt; 5</span>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario Lens Switcher -->
+      <div class="card">
+        <h3>Interactive Lens Switcher: Real-World &amp; Dynamic Scenarios</h3>
+        <p class="card-subtitle">Select an everyday or technical scenario to compare how each interpretation handles—or struggles with—the question.</p>
+
+        <div class="btn-row btn-row-lg" id="scenario-buttons">
+          <button type="button" class="btn btn-chip active" data-scen="weather">Commuting &amp; Weather Tomorrow</button>
+          <button type="button" class="btn btn-chip" data-scen="atom">Single Radioactive Atom Decay</button>
+          <button type="button" class="btn btn-chip" data-scen="medical">Medical Diagnostic Test</button>
+          <button type="button" class="btn btn-chip" data-scen="spam">Inbox Spam Filtering</button>
+          <button type="button" class="btn btn-chip" data-scen="network">System / Hardware Troubleshooting</button>
+        </div>
+
+        <div class="scenario-stage">
+          <div class="scenario-question" id="scen-question"></div>
+          <div class="grid-2-compact" id="scen-lenses"></div>
+        </div>
+      </div>
+
+      <!-- Deep Dive Table: Bayesian vs Frequentist -->
+      <div class="card">
+        <h3>Deep Dive: Bayesian vs. Frequentist Statistics</h3>
+        <p class="card-subtitle">The primary methodological rivalry in statistics and data science.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Bayesian Probability</th>
+                <th>Frequentist Probability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Definition of Probability</strong></td>
+                <td>A measure of personal belief or certainty about an event, given current knowledge.</td>
+                <td>The long-run frequency of an event occurring if an experiment is repeated infinitely.</td>
+              </tr>
+              <tr>
+                <td><strong>Role of Prior Knowledge</strong></td>
+                <td>Explicitly incorporates existing knowledge or assumptions (the <strong>prior</strong>) into the math.</td>
+                <td>Relies solely on data from the current experiment; ignores prior beliefs to remain "objective."</td>
+              </tr>
+              <tr>
+                <td><strong>Parameters vs. Data</strong></td>
+                <td>Treats <strong>data as fixed</strong> (already observed) and <strong>parameters as random</strong> (probability distributions).</td>
+                <td>Treats <strong>parameters as fixed</strong> (unknown constants) and <strong>data as random</strong> (sampling variation).</td>
+              </tr>
+              <tr>
+                <td><strong>Dynamic Streams &amp; Noise</strong></td>
+                <td>Yesterday's <strong>posterior</strong> directly becomes today's <strong>prior</strong>; protects against overreacting to small-sample noise.</td>
+                <td>Requires re-pooling samples or pre-specified sequential stopping rules to prevent false positives.</td>
+              </tr>
+              <tr>
+                <td><strong>Key Uncertainty Output</strong></td>
+                <td><strong>Credible Interval:</strong> "There is a 95% probability the true value lies within this range."</td>
+                <td><strong>Confidence Interval &amp; p-values:</strong> "If we repeated this 100 times, ~95 of the intervals would contain the fixed true value."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="mod1">&larr; Module 1: Axioms</button>
+          <button type="button" class="btn btn-primary" data-goto="mod3">Next: Module 3 — Applied Updating Lab &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section id="panel-mod3" class="module-panel" role="tabpanel" aria-labelledby="tab-mod3" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Module 3 of 5</span>
+        <h2>Applied Lab: Coin Flips &amp; Sequential Bayes' Theorem</h2>
+        <p>
+          Test the 3-Heads coin problem live across all four schools of probability, then step through sequential diagnostic alerts to see how base rates prevent false-alarm panic.
+        </p>
+      </div>
+
+      <!-- Lab 3.1: Coin Flip Simulator -->
+      <div class="card">
+        <h3>Lab 3.1: Flipping a Coin Through Four Lenses</h3>
+        <p class="card-subtitle">
+          Start with the classic <strong>3 Heads in 3 Flips</strong> scenario: Frequentist MLE jumps to 100% (while noting small sample size), Laplacian stays locked at 50%, and Bayesian nudges a fair-coin prior slightly upward (~56–60%) until strong data overrides it.
+        </p>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="coin-prior-select">
+                <span>Bayesian Prior Belief (Beta &alpha;, &beta;)</span>
+              </label>
+              <select id="coin-prior-select">
+                <option value="10,10" selected>Pocket Coin Prior — Beta(10, 10) [~50% expected]</option>
+                <option value="25,25">Strong Fair Prior — Beta(25, 25) [High skepticism]</option>
+                <option value="1,1">Flat / Naive Prior — Beta(1, 1) [Zero assumptions]</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="coin-true-p">
+                <span>True Physical Coin Propensity (<span class="math">p</span>)</span>
+                <span class="control-val" id="coin-true-p-val">0.95</span>
+              </label>
+              <input type="range" id="coin-true-p" min="0.05" max="0.95" step="0.05" value="0.95">
+              <div class="control-hint">Used when simulating random flips (+10 or +100).</div>
+            </div>
+
+            <div class="section-kicker">Coursework Scenarios &amp; Manual Flips</div>
+            <div class="btn-row btn-row-spaced">
+              <button type="button" class="btn btn-primary" id="btn-coin-3h">Load: 3 Heads / 3 Flips</button>
+              <button type="button" class="btn btn-accent" id="btn-coin-95h">Add: +95 Heads / 100 Flips</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="btn-flip-h">+1 Head</button>
+              <button type="button" class="btn" id="btn-flip-t">+1 Tail</button>
+              <button type="button" class="btn" id="btn-sim-10">Simulate 10</button>
+              <button type="button" class="btn" id="btn-sim-100">Simulate 100</button>
+              <button type="button" class="btn" id="btn-coin-reset">Reset (0/0)</button>
+            </div>
+
+            <div class="flip-strip" id="coin-strip" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <div class="chart-box chart-box-spaced">
+              <svg id="coin-beta-svg" viewBox="0 0 560 210" aria-label="Bayesian Prior and Posterior Distribution"></svg>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch swatch-muted"></span>Prior Distribution</span>
+                <span class="legend-item"><span class="legend-swatch swatch-teal"></span>Updated Bayesian Posterior</span>
+                <span class="legend-item"><span class="legend-swatch swatch-royal"></span>Frequentist MLE (<span class="mono">k/n</span>)</span>
+              </div>
+            </div>
+
+            <!-- Four School Live Estimates -->
+            <div id="coin-lenses-readout">
+              <div class="lens-meter">
+                <div class="lens-meter-header">
+                  <span><strong>Classical (Laplacian):</strong> Physical 2-sided symmetry (ignores flips)</span>
+                  <span class="mono" id="lens-lap-val">50.0%</span>
+                </div>
+                <div class="lens-bar-track"><div class="lens-bar-fill fill-laplace"></div></div>
+              </div>
+
+              <div class="lens-meter">
+                <div class="lens-meter-header">
+                  <span><strong>Propensity:</strong> True physical coin bias <span class="math">p</span></span>
+                  <span class="mono" id="lens-prop-val">95.0%</span>
+                </div>
+                <div class="lens-bar-track"><div class="lens-bar-fill fill-prop" id="lens-prop-bar"></div></div>
+              </div>
+
+              <div class="lens-meter">
+                <div class="lens-meter-header">
+                  <span><strong>Frequentist MLE (<span class="mono">k/n</span>):</strong> <span id="lens-freq-note" class="lens-note"></span></span>
+                  <span class="mono" id="lens-freq-val">100.0%</span>
+                </div>
+                <div class="lens-bar-track"><div class="lens-bar-fill fill-freq" id="lens-freq-bar"></div></div>
+              </div>
+
+              <div class="lens-meter lens-meter-last">
+                <div class="lens-meter-header">
+                  <span><strong>Bayesian Posterior Mean:</strong> <span id="lens-bayes-ci" class="lens-note"></span></span>
+                  <span class="mono lens-val-accent" id="lens-bayes-val">56.5%</span>
+                </div>
+                <div class="lens-bar-track"><div class="lens-bar-fill fill-bayes" id="lens-bayes-bar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 3.2: Sequential Bayes Theorem Diagnostics -->
+      <div class="card">
+        <h3>Lab 3.2: Bayes' Theorem &amp; Sequential Diagnostic Updating</h3>
+        <p class="card-subtitle">
+          Yesterday's posterior becomes today's prior. Explore why a single positive alert on a rare 1% fault only reaches <strong>16.1%</strong> confidence, while a second independent alert jumps to <strong>78.5%</strong>.
+        </p>
+
+        <div class="math-block">
+          <span class="math">P(H | E) = </span>
+          <span class="frac">
+            <span class="math">P(E | H) &middot; P(H)</span>
+            <span class="math">P(E | H)P(H) + P(E | &not;H)P(&not;H)</span>
+          </span>
+        </div>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="section-kicker">Preset Scenarios</div>
+            <div class="btn-row btn-row-lg">
+              <button type="button" class="btn btn-chip active" data-diag-preset="flash">Switch Flash Corruption (1%)</button>
+              <button type="button" class="btn btn-chip" data-diag-preset="spam">Spam Filter ("urgent wire")</button>
+              <button type="button" class="btn btn-chip" data-diag-preset="med">Rare Disease Screen (0.5%)</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="diag-prior">
+                <span>Initial Base Rate <span class="math">P(H)</span></span>
+                <span class="control-val" id="diag-prior-val">1.0%</span>
+              </label>
+              <input type="range" id="diag-prior" min="0.005" max="0.50" step="0.005" value="0.01">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="diag-sens">
+                <span>Sensitivity / True Positive <span class="math">P(+ | H)</span></span>
+                <span class="control-val" id="diag-sens-val">95.0%</span>
+              </label>
+              <input type="range" id="diag-sens" min="0.50" max="0.99" step="0.01" value="0.95">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="diag-fpr">
+                <span>False Alarm Rate <span class="math">P(+ | &not;H)</span></span>
+                <span class="control-val" id="diag-fpr-val">5.0%</span>
+              </label>
+              <input type="range" id="diag-fpr" min="0.01" max="0.30" step="0.01" value="0.05">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-diag-pos">+ Trigger Positive Alert</button>
+              <button type="button" class="btn" id="btn-diag-neg">&minus; Observe Negative Check</button>
+              <button type="button" class="btn" id="btn-diag-reset">Reset Stream</button>
+            </div>
+            <div class="diag-limit-note" id="diag-limit-note" aria-live="polite"></div>
+
+            <div class="callout callout-compact">
+              <strong>Modeling assumption:</strong> Applying the same sensitivity and false-alarm rate at each step assumes sequential scans are <strong>conditionally independent</strong> given <span class="math">H</span> and <span class="math">&not;H</span>.
+            </div>
+          </div>
+
+          <div>
+            <div class="diag-summary-row">
+              <div class="diag-belief-box">
+                <div class="diag-belief-label">Current Belief P(H | Evidence)</div>
+                <div class="diag-belief-val" id="diag-current-post">16.1%</div>
+                <div class="diag-belief-hint" id="diag-action-hint">Run secondary check before replacing hardware</div>
+              </div>
+              <div class="diag-calc-box">
+                <div class="diag-calc-label">Latest Step Calculation</div>
+                <div class="diag-calc-body" id="diag-math-breakdown"></div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Prior Entering Step</th>
+                    <th>Observed Signal</th>
+                    <th class="num">Updated Posterior</th>
+                  </tr>
+                </thead>
+                <tbody id="diag-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="mod2">&larr; Module 2: Four Schools</button>
+          <button type="button" class="btn btn-primary" data-goto="mod4">Next: Module 4 — Computational Scale &amp; MCMC &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section id="panel-mod4" class="module-panel" role="tabpanel" aria-labelledby="tab-mod4" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Module 4 of 5</span>
+        <h2>Computational Scale: MCMC, Zero-Knowledge Priors &amp; Guardrails</h2>
+        <p>
+          Historically, calculating the denominator <span class="math">P(E) = &int; P(E | &theta;)P(&theta;) d&theta;</span> trapped Bayesian statistics on paper whenever models had dozens of continuous variables. Modern computing unlocked discovery via random-walk sampling and massive datasets.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Interactive Demo A: Data Overcomes Ignorance (Prior Washing) -->
+        <div class="card">
+          <h3>1. Data Overcomes Ignorance (Prior Washing)</h3>
+          <p class="card-subtitle">
+            Compare Scientist A with a flat "zero-knowledge" prior <span class="mono">Beta(1,1)</span> against Scientist B with a strong fair-coin prior <span class="mono">Beta(50,50)</span> when observing 70% Heads across <span class="math">N</span> trials.
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="wash-n-slider">
+              <span>Dataset Scale (<span class="math">N</span> observations at 70% Heads)</span>
+              <span class="control-val" id="wash-n-val">N = 10</span>
+            </label>
+            <input type="range" id="wash-n-slider" min="0" max="5" step="1" value="1">
+          </div>
+
+          <div class="chart-box">
+            <svg id="wash-svg" viewBox="0 0 500 200" aria-label="Prior Convergence Plot"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-teal"></span>Scientist A: Flat Beta(1,1)</span>
+              <span class="legend-item"><span class="legend-swatch swatch-purple"></span>Scientist B: Strong Beta(50,50)</span>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <span id="wash-a-stat"><strong>Flat Prior Mean:</strong> 66.7%</span>
+            <span id="wash-b-stat"><strong>Strong Prior Mean:</strong> 51.8%</span>
+            <span id="wash-gap-stat" class="stat-highlight">Gap: 14.8%</span>
+          </div>
+        </div>
+
+        <!-- Interactive Demo B: MCMC Sampling Instead of Solving -->
+        <div class="card">
+          <h3>2. Sampling Instead of Solving (MCMC Intuition)</h3>
+          <p class="card-subtitle">
+            Metropolis-Hastings Markov Chain Monte Carlo maps out complex multi-peak posterior landscapes using guided random walks—without ever solving the normalizing integral <span class="math">P(E)</span>!
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="mcmc-step">
+              <span>Proposal Step Size (<span class="math">&sigma;</span>)</span>
+              <span class="control-val" id="mcmc-step-val">0.14</span>
+            </label>
+            <input type="range" id="mcmc-step" min="0.02" max="0.50" step="0.02" value="0.14">
+            <div class="control-hint">Tiny &sigma; mixes slowly across valleys; huge &sigma; causes frequent rejections.</div>
+          </div>
+
+          <div class="btn-row btn-row-spaced">
+            <button type="button" class="btn btn-primary" id="btn-mcmc-500">+ Walk 500 Steps</button>
+            <button type="button" class="btn btn-accent" id="btn-mcmc-5000">+ Walk 5,000 Steps</button>
+            <button type="button" class="btn" id="btn-mcmc-reset">Clear Samples</button>
+          </div>
+
+          <div class="chart-box">
+            <svg id="mcmc-svg" viewBox="0 0 500 200" aria-label="MCMC Empirical Histogram vs Target Posterior"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-sky"></span>MCMC Random-Walk Histogram</span>
+              <span class="legend-item"><span class="legend-swatch swatch-navy"></span>True Posterior Shape (Unnormalized)</span>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <span id="mcmc-count-readout"><strong>Total Samples:</strong> 500</span>
+            <span id="mcmc-accept-readout"><strong>Acceptance Rate:</strong> &mdash;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pitfalls & Where Domain Knowledge Still Matters -->
+      <div class="card">
+        <h3>Where Domain Knowledge Still Matters: Pitfalls &amp; Guardrails</h3>
+        <p class="card-subtitle">Why massive compute and flat priors do not eliminate engineering and domain expertise.</p>
+        <div class="grid-2-compact">
+          <div class="callout callout-warn callout-grid-item">
+            <strong>1. Garbage In, Garbage Out &mdash; Biased Likelihoods <span class="math">P(E | H)</span></strong><br>
+            Someone still has to specify noise, sensor bias, and failure modes. If telemetry is systematically skewed, big data causes Bayes' Theorem to <em>converge confidently on the wrong answer</em>.
+          </div>
+          <div class="callout callout-warn callout-grid-item">
+            <strong>2. Rare Events ("Small Data" Pockets)</strong><br>
+            Inside massive datasets, catastrophic edge cases (e.g., once-in-a-decade hardware faults or rare side effects) appear only 2–3 times. Data cannot wash out the prior here—expert priors remain essential.
+          </div>
+          <div class="callout callout-grid-item">
+            <strong>3. Base-Rate Neglect</strong><br>
+            Confusing diagnostic sensitivity <span class="math">P(E | H)</span> with posterior truth <span class="math">P(H | E)</span> leads to false-positive panic. Always weight by baseline prevalence <span class="math">P(H)</span>.
+          </div>
+          <div class="callout callout-grid-item">
+            <strong>4. Bayesian Neural Networks &amp; Epistemic Uncertainty</strong><br>
+            Placing probability distributions over AI weights allows models to express calibrated uncertainty ("I don't know") when encountering unfamiliar out-of-distribution inputs.
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="mod3">&larr; Module 3: Updating Lab</button>
+          <button type="button" class="btn btn-primary" data-goto="mod5">Next: Module 5 — Coursework Assessment &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section id="panel-mod5" class="module-panel" role="tabpanel" aria-labelledby="tab-mod5" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Module 5 of 5</span>
+        <h2>Coursework Assessment &amp; Self-Check</h2>
+        <p>
+          Select an answer for each of the four diagnostic coursework problems to check your reasoning and inspect the full mathematical derivation.
+        </p>
+      </div>
+
+      <div class="quiz-score-banner" id="quiz-score-banner" aria-live="polite">
+        <div>
+          <div class="quiz-score-main" id="quiz-score-text">Score: 0 / 4 correct (0 of 4 answered)</div>
+          <div class="quiz-score-sub" id="quiz-score-sub">Select an option on each question below to check your understanding.</div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div class="card quiz-footer-card">
+        <div>
+          <strong class="quiz-footer-title">Want to revisit an interactive simulation?</strong>
+          <div class="quiz-footer-sub">Jump back to any lab or reset the assessment answers to practice again.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-reset-quiz">Reset Answers</button>
+          <button type="button" class="btn btn-primary" data-goto="mod3">Open Updating Lab</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Unit 1: Foundations &amp; Interpretations of Probability</span>
+    <span>Self-paced static coursework &bull; Progress saved locally in browser</span>
+  </footer>
+
+</body>
+</html>
