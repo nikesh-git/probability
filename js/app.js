@@ -2,9 +2,75 @@
   'use strict';
 
   const STORAGE_KEY = 'prob-course-unit1-v1';
+  const THEME_STORAGE_KEY = 'prob-course-theme';
   const MODULE_IDS = ['overview', 'mod1', 'mod2', 'mod3', 'mod4', 'mod5'];
   const COURSE_MODULES = ['mod1', 'mod2', 'mod3', 'mod4', 'mod5'];
   const TOTAL_QUIZ_QUESTIONS = 4;
+
+  const MOON_ICON =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+  const SUN_ICON =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+
+  function getStoredTheme() {
+    try {
+      const saved = root.localStorage.getItem(THEME_STORAGE_KEY);
+      return saved === 'dark' || saved === 'light' ? saved : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      root.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function initTheme() {
+    const toggleBtn = document.getElementById('theme-toggle');
+    const iconEl = document.getElementById('theme-toggle-icon');
+    const labelEl = document.getElementById('theme-toggle-label');
+    if (!toggleBtn || !iconEl || !labelEl) return;
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      iconEl.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+      labelEl.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    const attrTheme = document.documentElement.getAttribute('data-theme');
+    const prefersDark = root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = attrTheme === 'dark' || attrTheme === 'light'
+      ? attrTheme
+      : (getStoredTheme() || (prefersDark ? 'dark' : 'light'));
+
+    applyTheme(initialTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      saveTheme(next);
+      applyTheme(next);
+    });
+
+    if (root.matchMedia) {
+      const media = root.matchMedia('(prefers-color-scheme: dark)');
+      const onMediaChange = event => {
+        if (!getStoredTheme()) {
+          applyTheme(event.matches ? 'dark' : 'light');
+        }
+      };
+      if (typeof media.addEventListener === 'function') {
+        media.addEventListener('change', onMediaChange);
+      }
+    }
+  }
 
   function loadState() {
     const fallback = { visited: [], quizAnswers: {} };
@@ -30,6 +96,7 @@
   }
 
   function initApp() {
+    initTheme();
     const state = loadState();
     const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
     const panels = Array.from(document.querySelectorAll('.module-panel'));

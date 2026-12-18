@@ -71,25 +71,25 @@
       const wCondOnlyB = Math.max(0, 1 - pAgivenB) * W;
 
       axSvg.innerHTML = `
-        <text x="${x0}" y="24" font-size="12" font-weight="700" fill="#334155">Full Sample Space &Omega; (Total = 1.00)</text>
+        <text x="${x0}" y="24" font-size="12" font-weight="700" fill="var(--chart-text)">Full Sample Space &Omega; (Total = 1.00)</text>
         <g transform="translate(${x0}, 34)">
-          <rect x="0" y="0" width="${wOnlyA}" height="42" fill="#3b82f6" rx="3"/>
-          <rect x="${wOnlyA}" y="0" width="${wAB}" height="42" fill="#0d9488"/>
-          <rect x="${wOnlyA + wAB}" y="0" width="${wOnlyB}" height="42" fill="#f59e0b"/>
-          <rect x="${wOnlyA + wAB + wOnlyB}" y="0" width="${wNeither}" height="42" fill="#e2e8f0" rx="3"/>
-          <rect x="0" y="0" width="${W}" height="42" fill="none" stroke="#94a3b8" stroke-width="1" rx="4"/>
+          <rect x="0" y="0" width="${wOnlyA}" height="42" fill="var(--chart-only-a)" rx="3"/>
+          <rect x="${wOnlyA}" y="0" width="${wAB}" height="42" fill="var(--chart-overlap)"/>
+          <rect x="${wOnlyA + wAB}" y="0" width="${wOnlyB}" height="42" fill="var(--chart-only-b)"/>
+          <rect x="${wOnlyA + wAB + wOnlyB}" y="0" width="${wNeither}" height="42" fill="var(--chart-neither)" rx="3"/>
+          <rect x="0" y="0" width="${W}" height="42" fill="none" stroke="var(--chart-axis)" stroke-width="1" rx="4"/>
         </g>
 
-        <text x="${x0}" y="114" font-size="12" font-weight="700" fill="#334155">Conditioned on B Occurring: Restricted Space B Rescaled to 100%</text>
+        <text x="${x0}" y="114" font-size="12" font-weight="700" fill="var(--chart-text)">Conditioned on B Occurring: Restricted Space B Rescaled to 100%</text>
         <g transform="translate(${x0}, 124)">
-          <rect x="0" y="0" width="${wCondAB}" height="42" fill="#0d9488" rx="3"/>
-          <rect x="${wCondAB}" y="0" width="${wCondOnlyB}" height="42" fill="#f59e0b" rx="3"/>
-          <rect x="0" y="0" width="${W}" height="42" fill="none" stroke="#94a3b8" stroke-width="1" rx="4"/>
+          <rect x="0" y="0" width="${wCondAB}" height="42" fill="var(--chart-overlap)" rx="3"/>
+          <rect x="${wCondAB}" y="0" width="${wCondOnlyB}" height="42" fill="var(--chart-only-b)" rx="3"/>
+          <rect x="0" y="0" width="${W}" height="42" fill="none" stroke="var(--chart-axis)" stroke-width="1" rx="4"/>
           <text x="${Math.max(8, wCondAB / 2 - 22)}" y="26" font-size="12" font-weight="700" fill="#ffffff">
             ${pAgivenB >= 0.12 ? (pAgivenB * 100).toFixed(1) + '%' : ''}
           </text>
         </g>
-        <text x="${x0}" y="186" font-size="11.5" fill="#64748b">
+        <text x="${x0}" y="186" font-size="11.5" fill="var(--chart-muted)">
           Conditioning zooms exclusively into Event B (green + amber) and measures green's share.
         </text>
       `;
@@ -293,21 +293,21 @@
       const postArea = toPath(postPts) + ` L${(padL + W).toFixed(1)},${padT + H} L${padL},${padT + H} Z`;
       const mleLine = coinTotal > 0 ? (() => {
         const mx = padL + (coinHeads / coinTotal) * W;
-        return `<line x1="${mx}" y1="${padT}" x2="${mx}" y2="${padT + H}" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>`;
+        return `<line x1="${mx}" y1="${padT}" x2="${mx}" y2="${padT + H}" stroke="var(--chart-mle)" stroke-width="2" stroke-dasharray="4,3"/>`;
       })() : '';
 
       coinSvg.innerHTML = `
-        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="#94a3b8" stroke-width="1"/>
-        <path d="${postArea}" fill="rgba(13, 148, 136, 0.16)"/>
-        <path d="${toPath(priorPts)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
-        <path d="${toPath(postPts)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--chart-axis)" stroke-width="1"/>
+        <path d="${postArea}" fill="var(--chart-posterior-fill)"/>
+        <path d="${toPath(priorPts)}" fill="none" stroke="var(--chart-prior)" stroke-width="2" stroke-dasharray="5,4"/>
+        <path d="${toPath(postPts)}" fill="none" stroke="var(--chart-posterior)" stroke-width="2.5"/>
         ${mleLine}
-        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
-        <text x="${padL + W * 0.25}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">25%</text>
-        <text x="${padL + W * 0.5}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">50% (Fair)</text>
-        <text x="${padL + W * 0.75}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">75%</text>
-        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">100%</text>
-        <text x="${padL + 6}" y="${padT + 12}" font-size="11.5" font-weight="600" fill="#0f766e">Posterior Beta(${postA}, ${postB})</text>
+        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">0%</text>
+        <text x="${padL + W * 0.25}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">25%</text>
+        <text x="${padL + W * 0.5}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">50% (Fair)</text>
+        <text x="${padL + W * 0.75}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">75%</text>
+        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">100%</text>
+        <text x="${padL + 6}" y="${padT + 12}" font-size="11.5" font-weight="600" fill="var(--chart-posterior-label)">Posterior Beta(${postA}, ${postB})</text>
       `;
     }
 
@@ -566,13 +566,13 @@
       const x70 = padL + ((0.70 - xMin) / (xMax - xMin)) * W;
 
       washSvg.innerHTML = `
-        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="#94a3b8" stroke-width="1"/>
-        <line x1="${x70}" y1="${padT}" x2="${x70}" y2="${padT + H}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
-        <path d="${mapPath(ptsA)}" fill="none" stroke="#0d9488" stroke-width="2.5"/>
-        <path d="${mapPath(ptsB)}" fill="none" stroke="#6d28d9" stroke-width="2.5"/>
-        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">${(xMin * 100).toFixed(0)}%</text>
-        <text x="${x70}" y="${padT + H + 18}" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">70% True Rate</text>
-        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">${(xMax * 100).toFixed(0)}%</text>
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--chart-axis)" stroke-width="1"/>
+        <line x1="${x70}" y1="${padT}" x2="${x70}" y2="${padT + H}" stroke="var(--chart-guide)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <path d="${mapPath(ptsA)}" fill="none" stroke="var(--chart-posterior)" stroke-width="2.5"/>
+        <path d="${mapPath(ptsB)}" fill="none" stroke="var(--chart-series-b)" stroke-width="2.5"/>
+        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">${(xMin * 100).toFixed(0)}%</text>
+        <text x="${x70}" y="${padT + H + 18}" font-size="11" font-weight="700" fill="var(--chart-text)" text-anchor="middle">70% True Rate</text>
+        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">${(xMax * 100).toFixed(0)}%</text>
       `;
     }
 
@@ -649,7 +649,7 @@
         const bx = padL + idx * bw;
         const bh = (d / maxDensity) * H;
         const by = padT + H - bh;
-        return `<rect x="${(bx + 0.8).toFixed(1)}" y="${by.toFixed(1)}" width="${Math.max(1, bw - 1.6).toFixed(1)}" height="${bh.toFixed(1)}" fill="#93c5fd" rx="1.5"/>`;
+        return `<rect x="${(bx + 0.8).toFixed(1)}" y="${by.toFixed(1)}" width="${Math.max(1, bw - 1.6).toFixed(1)}" height="${bh.toFixed(1)}" fill="var(--chart-mcmc-bar)" rx="1.5"/>`;
       }).join('');
 
       const curvePath = curveNorm.map((p, idx) => {
@@ -660,11 +660,11 @@
 
       mcmcSvg.innerHTML = `
         ${barsHtml}
-        <path d="${curvePath}" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
-        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="#94a3b8" stroke-width="1"/>
-        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">0.0</text>
-        <text x="${padL + W * 0.5}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">&theta; Parameter Space</text>
-        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="#64748b" text-anchor="middle">1.0</text>
+        <path d="${curvePath}" fill="none" stroke="var(--chart-mcmc-curve)" stroke-width="2.5"/>
+        <line x1="${padL}" y1="${padT + H}" x2="${padL + W}" y2="${padT + H}" stroke="var(--chart-axis)" stroke-width="1"/>
+        <text x="${padL}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">0.0</text>
+        <text x="${padL + W * 0.5}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">&theta; Parameter Space</text>
+        <text x="${padL + W}" y="${padT + H + 18}" font-size="11" fill="var(--chart-muted)" text-anchor="middle">1.0</text>
       `;
     }
 

@@ -6,6 +6,19 @@
   <title>Probability Across Interpretations — Interactive Coursework</title>
   <meta name="description" content="Self-paced interactive Probability coursework covering Kolmogorov's axioms, the four philosophical schools, Bayesian coin & diagnostic updating, prior washing, MCMC sampling, and assessment.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('prob-course-theme');
+        var theme = saved === 'dark' || saved === 'light'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_err) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/math.js"></script>
   <script defer src="js/modules.js"></script>
@@ -20,14 +33,20 @@
         <span class="brand-eyebrow">Self-Paced Interactive Coursework</span>
         <h1>Foundations &amp; Interpretations of Probability</h1>
       </div>
-      <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
-        <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
-        <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
-        <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
-        <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
-        <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
-        <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
-      </nav>
+      <div class="header-controls">
+        <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
+          <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
+          <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
+          <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
+          <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
+          <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
+          <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
+        </nav>
+        <button type="button" class="btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true"></span>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+      </div>
     </div>
     <div class="progress-strip">
       <div class="progress-strip-inner">
