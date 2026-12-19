@@ -1,49 +1,50 @@
-# Foundations & Interpretations of Probability
+# Probability & Applied Reliability ML
 
-An interactive, self-paced static web coursework project for studying Probability—covering Kolmogorov's axioms, the four major philosophical interpretations, Bayesian updating, prior washing, Markov Chain Monte Carlo (MCMC) sampling, and self-check assessments.
+An interactive, self-paced static web coursework site for studying **Foundations of Probability (Unit 1)** and **Applied Probability & Reliability ML (Unit 2)**—covering Kolmogorov's axioms, the four major philosophical interpretations, Bayesian updating, MCMC sampling, hierarchical calibration, clustered fleet inference, drift, and causal guardrails.
 
 **Live Coursework Site:** https://nikesh-git.github.io/probability/
 
-## Course Modules
+## Curriculum Overview
 
-| Module | Topic | Interactive Lab |
-| --- | --- | --- |
-| **Overview** | Course Roadmap & Tracks | Track A (~2.5 hrs) & Track B (~5 hrs) syllabus |
-| **Module 1** | Kolmogorov's Axioms | Sample-Space & Conditional Restriction Explorer |
-| **Module 2** | Four Schools of Probability | Real-World Scenario Lens Switcher & Bayesian vs. Frequentist comparison |
-| **Module 3** | Applied Updating Lab | Beta-Binomial Coin Simulator & Sequential Diagnostic Scanner |
-| **Module 4** | Computational Scale & Guardrails | Prior-Washing Visualizer & Metropolis-Hastings MCMC Sampler |
-| **Module 5** | Coursework Assessment | Scored 4-question self-check quiz with full derivations |
+### Unit 1: Foundations & Interpretations of Probability
+- **Overview:** Course Roadmap & Rapid vs. Engineering Study Tracks
+- **Module 1:** Kolmogorov's Axioms, Independent Events & Sample-Space Explorer
+- **Module 2:** Four Schools of Probability (Laplacian, Frequentist, Propensity, Bayesian) & Scenario Lens Switcher
+- **Module 3:** Applied Updating Lab — Beta-Binomial Coin Simulator & Sequential Diagnostic Scanner
+- **Module 4:** Computational Scale — Prior-Washing Visualizer & Metropolis-Hastings MCMC Sampler
+- **Module 5:** 4-Question Self-Check Assessment
+
+### Unit 2: Applied Probability & Reliability ML (18 Topics Across 4 Tiers)
+- **Overview:** 4-Week Reading Plan & 18-Topic Syllabus
+- **Tier 1 (Topics 1–5):** GBDTs & Softmax, Hierarchical Conditional Probability, Calibration (ECE, Platt & Temperature Scaling), ROC-AUC/Lift & Expected-Cost Routing, TreeSHAP — with **Reliability Diagram** & **Expected-Cost Router** labs
+- **Tier 2 (Topics 6–10):** Clustered Fleet Data (ICC, DEFF, Kish $n_{\text{eff}}$), Two-Way & Block Bootstrap, Wilson Score vs. Percentile Bootstrap, Holm-Bonferroni FWER & Lockbox Discipline, Survey Sampling (Horvitz-Thompson & Hájek) — with **DEFF / Kish-Wilson Safety Cap** & **Hájek / FWER** labs
+- **Tier 3 (Topics 11–15):** Label Noise & Confident Learning, Missing Data (MCAR/MAR/MNAR), Distribution Drift (`KL` vs. `JSD`), Event Sequences & Right-Censoring Embargoes, Unsupervised Discovery (TF-IDF, Leiden, NMF, ARI) — with **KL/JSD Drift** & **Right-Censoring** labs
+- **Tier 4 (Topics 16–18):** Target/Temporal Leakage & Train/Serve Parity, OOD Detection & Selective Classification (Abstention), Goodhart's Law & Blinded Evaluation — with **Risk-Coverage Curve** & **Causal Leakage Audit** labs
+- **Assessment:** 8-Question Diagnostic Self-Check Across Tiers 1–4
 
 ## Project Structure
 
 ```text
 .
 ├── .nojekyll          # Bypass Jekyll processing on GitHub Pages
-├── README.md          # Coursework documentation and roadmap
-├── index.html         # Semantic HTML5 coursework shell & modules
+├── README.md          # Coursework documentation and study plan
+├── index.html         # Semantic HTML5 shell for Unit 1 and Unit 2
 ├── css/
-│   └── styles.css     # Academic light theme, responsive grids, lab & quiz styles
+│   └── styles.css     # Light & dark themes, responsive grids, lab & quiz styles
 └── js/
-    ├── math.js        # Lanczos log-gamma, Beta PDF, credible intervals, p-values, MCMC target
-    ├── modules.js     # Interactive visualizations & simulators for Modules 1–4
-    ├── quiz.js        # Module 5 assessment renderer, scoring, and persistence
-    └── app.js         # Hash routing, ARIA tab navigation, and study progress tracking
+    ├── math.js        # Unit 1 & Unit 2 math, calibration, clustered inference, and divergence helpers
+    ├── modules.js     # Unit 1 interactive visualizations & simulators
+    ├── unit2.js       # Unit 2 interactive calibration, DEFF, drift, and leakage labs
+    ├── quiz.js        # Dual-unit scored assessments with localStorage persistence
+    └── app.js         # Unit switcher, hash routing, ARIA tabs, progress tracking, and theme toggle
 ```
 
 ## Local Preview
 
-No build step or external dependencies are required. You can open `index.html` directly in a browser or serve the directory locally:
+No build step or external dependencies are required. Serve the directory locally:
 
 ```bash
 python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000/` in your browser.
-
-## Planned Future Units
-
-- **Unit 2:** Combinatorics, Counting Principles & Conditional Independence
-- **Unit 3:** Discrete & Continuous Random Variables (Binomial, Poisson, Normal, Exponential)
-- **Unit 4:** Expectation, Variance, Covariance & Moment Generating Functions
-- **Unit 5:** Law of Large Numbers (LLN) & Central Limit Theorem (CLT)

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Probability Across Interpretations — Interactive Coursework</title>
-  <meta name="description" content="Self-paced interactive Probability coursework covering Kolmogorov's axioms, the four philosophical schools, Bayesian coin & diagnostic updating, prior washing, MCMC sampling, and assessment.">
+  <title>Probability &amp; Applied Reliability ML — Interactive Coursework</title>
+  <meta name="description" content="Self-paced interactive coursework covering Foundations of Probability (Unit 1) and Applied Probability &amp; Reliability ML across calibration, clustered fleet inference, drift, causality, and selective prediction (Unit 2).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
   <script>
     (function () {
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/math.js"></script>
   <script defer src="js/modules.js"></script>
+  <script defer src="js/unit2.js"></script>
   <script defer src="js/quiz.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -32,20 +33,32 @@
       <div class="header-top">
         <div class="brand-title">
           <span class="brand-eyebrow">Self-Paced Interactive Coursework</span>
-          <h1>Foundations &amp; Interpretations of Probability</h1>
+          <h1>Probability &amp; Applied Reliability ML</h1>
+        </div>
+        <div class="unit-switcher" role="group" aria-label="Course Units">
+          <button type="button" class="unit-btn active" id="unit-btn-1" data-unit="unit1" aria-pressed="true">Unit 1: Foundations</button>
+          <button type="button" class="unit-btn" id="unit-btn-2" data-unit="unit2" aria-pressed="false">Unit 2: Applied ML</button>
         </div>
         <button type="button" class="btn theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
           <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true"></span>
           <span id="theme-toggle-label">Dark</span>
         </button>
       </div>
-      <nav class="nav-tabs" role="tablist" aria-label="Course Modules">
+      <nav class="nav-tabs" id="nav-unit1" role="tablist" aria-label="Unit 1 Modules">
         <button type="button" class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview" data-module="overview">Overview</button>
         <button type="button" class="nav-btn" id="tab-mod1" role="tab" aria-selected="false" aria-controls="panel-mod1" tabindex="-1" data-module="mod1">1. Axioms</button>
         <button type="button" class="nav-btn" id="tab-mod2" role="tab" aria-selected="false" aria-controls="panel-mod2" tabindex="-1" data-module="mod2">2. Four Schools</button>
         <button type="button" class="nav-btn" id="tab-mod3" role="tab" aria-selected="false" aria-controls="panel-mod3" tabindex="-1" data-module="mod3">3. Updating Lab</button>
         <button type="button" class="nav-btn" id="tab-mod4" role="tab" aria-selected="false" aria-controls="panel-mod4" tabindex="-1" data-module="mod4">4. Compute &amp; MCMC</button>
         <button type="button" class="nav-btn" id="tab-mod5" role="tab" aria-selected="false" aria-controls="panel-mod5" tabindex="-1" data-module="mod5">5. Assessment</button>
+      </nav>
+      <nav class="nav-tabs" id="nav-unit2" role="tablist" aria-label="Unit 2 Tiers" hidden>
+        <button type="button" class="nav-btn" id="tab-u2-overview" role="tab" aria-selected="false" aria-controls="panel-u2-overview" tabindex="-1" data-module="u2-overview">Overview</button>
+        <button type="button" class="nav-btn" id="tab-u2-tier1" role="tab" aria-selected="false" aria-controls="panel-u2-tier1" tabindex="-1" data-module="u2-tier1">Tier 1: Calibration &amp; Trees</button>
+        <button type="button" class="nav-btn" id="tab-u2-tier2" role="tab" aria-selected="false" aria-controls="panel-u2-tier2" tabindex="-1" data-module="u2-tier2">Tier 2: Fleet Inference</button>
+        <button type="button" class="nav-btn" id="tab-u2-tier3" role="tab" aria-selected="false" aria-controls="panel-u2-tier3" tabindex="-1" data-module="u2-tier3">Tier 3: Drift &amp; Sequences</button>
+        <button type="button" class="nav-btn" id="tab-u2-tier4" role="tab" aria-selected="false" aria-controls="panel-u2-tier4" tabindex="-1" data-module="u2-tier4">Tier 4: Causality &amp; Systems</button>
+        <button type="button" class="nav-btn" id="tab-u2-assess" role="tab" aria-selected="false" aria-controls="panel-u2-assess" tabindex="-1" data-module="u2-assess">Assessment</button>
       </nav>
     </div>
     <div class="progress-strip">
@@ -769,10 +782,771 @@
       </div>
     </section>
 
+    <!-- ==================== UNIT 2 OVERVIEW ==================== -->
+    <section id="panel-u2-overview" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-overview" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Applied Reliability ML</span>
+        <h2>Applied Probability, Calibration &amp; Fleet Inference</h2>
+        <p>
+          Bridge probability theory to production datacenter reliability ML across 18 core topics in four tiers: calibrated hierarchical tree classifiers, clustered fleet statistics, noisy/censored telemetry, and causal guardrails against leakage and Goodhart's Law.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Suggested 4-Week Study Plan</h3>
+        <p class="card-subtitle">Four focused weekly blocks pairing mathematical intuition with live interactive labs.</p>
+        <div class="grid-2-compact">
+          <div class="roadmap-track">
+            <h4>Week 1: Modeling &amp; Calibration (Tier 1)</h4>
+            <p>GBDT multi-class softmax, hierarchical conditional probabilities, calibration (ECE / Temperature scaling / Platt scaling), and TreeSHAP log-odds attribution.</p>
+          </div>
+          <div class="roadmap-track">
+            <h4>Week 2: Honest Evaluation &amp; Fleet Stats (Tier 2)</h4>
+            <p>Clustered data (ICC, DEFF, Kish <span class="math">n<sub>eff</sub></span>), Wilson bounds vs. zero-failure traps, right-censoring maturity, Holm-Bonferroni lockbox discipline, and H&aacute;jek survey weights.</p>
+          </div>
+          <div class="roadmap-track">
+            <h4>Week 3: Taxonomy, Drift &amp; Causality (Tiers 3–4)</h4>
+            <p>Weak supervision &amp; Confident Learning, MNAR telemetry blackouts, JSD vs. KL drift, causal vs. post-onset leakage, and selective abstention for OOD inputs.</p>
+          </div>
+          <div class="roadmap-track">
+            <h4>Week 4: Latent Discovery &amp; Routing (Tiers 1, 3 &amp; 4)</h4>
+            <p>Sparse TF-IDF, cosine graph clustering (Leiden), NMF, Adjusted Rand Index (ARI) stability, and expected-cost decision routing under class imbalance.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Unit 2 Curriculum Syllabus (18 Topics Across 4 Tiers)</h3>
+        <div class="table-wrap">
+          <table class="table-nowrap-first">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Topics Covered</th>
+                <th>Interactive Lab</th>
+                <th>Core Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1</strong></td>
+                <td>#1–5: GBDT, Hierarchical Bayes, Calibration, ROC/Lift &amp; Decision Theory, TreeSHAP</td>
+                <td>Temperature Scaling &amp; Reliability Diagram; Expected-Cost Router</td>
+                <td>Separate rank order (AUC) from calibrated risk (ECE) and downstream routing costs</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2</strong></td>
+                <td>#6–10: Clustered ICC/DEFF, 2-Way Bootstrap, Wilson Bounds, FWER/Lockbox, H&aacute;jek</td>
+                <td>Clustered DEFF &amp; Kish-Wilson Cap Lab; Stratified Audit &amp; FWER Explorer</td>
+                <td>Avoid false confidence from correlated switch outages, zero counts, and repeated test peeks</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3</strong></td>
+                <td>#11–15: Label Noise/Confident Learning, MCAR/MAR/MNAR, KL/JSD Drift, Survival, TF-IDF/Leiden</td>
+                <td>Distribution Drift (KL vs. JSD) Plot; Right-Censoring Embargo Slider</td>
+                <td>Account for pipeline blackouts, taxonomy noise, immature windows, and latent sub-modes</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4</strong></td>
+                <td>#16–18: Causal/Temporal Leakage, Selective OOD Abstention, Goodhart's Law</td>
+                <td>Risk-Coverage Abstention Curve; 5-Item Causal Leakage Audit</td>
+                <td>Eliminate look-ahead features, respect OOD uncertainty, and enforce blinded evaluation</td>
+              </tr>
+              <tr>
+                <td><strong>Assessment</strong></td>
+                <td>8 Diagnostic Problems Across Tiers 1–4</td>
+                <td>Scored Self-Check Quiz</td>
+                <td>Verify both quantitative formulas and production reliability judgment</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="module-footer-nav module-footer-end">
+          <button type="button" class="btn btn-primary" data-goto="u2-tier1">Start Tier 1: Calibration &amp; Trees &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2 TIER 1 ==================== -->
+    <section id="panel-u2-tier1" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-tier1" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Tier 1 (Topics 1–5)</span>
+        <h2>Core Probability, Calibration &amp; Classification</h2>
+        <p>
+          How a hierarchical fleet triage classifier predicts incident classes, keeps probabilities calibrated, evaluates ranking vs. cost under imbalance, and attributes decisions in log-odds space.
+        </p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#1</span>
+            <h4>Gradient Boosted Decision Trees (GBDT) &amp; Softmax Multi-Class</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Multi-class fault triage (parent hardware/software/config classes, conditional mode heads, and binary replacement/recurrence risk trees).</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Sequential additive boosting vs. parallel bagging; multi-class cross-entropy / Negative Log-Likelihood (NLL); L1/L2 leaf regularization; why tree ensembles dominate sparse tabular, event-count, and categorical telemetry over deep nets around ~100K incidents.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#2</span>
+            <h4>Hierarchical Conditional Probability</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Formula:</strong> <span class="math">P(class, mode) = P(class) &times; P(mode | class)</span></p>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Two-stage hierarchical taxonomy head replacing flat independent binary models across 100+ fine-grained failure modes.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Chain rule of probability, Kolmogorov coherence (<span class="math">P(mode) &le; P(class)</span>), and why decomposing 120+ modes into parent classes &times; per-class conditionals eliminates impossible class/mode contradictions.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#3</span>
+            <h4>Probability Calibration, ECE &amp; Reliability Diagrams</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Calibration gating, logistic Platt scaling (<span class="math">a &middot; logit + b</span>), Temperature Scaling (<span class="math">T &ge; 1.0</span>), and diagnosing under-confidence when hard caps clip top probabilities.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Expected Calibration Error (ECE), Brier score, proper scoring rules (NLL vs. accuracy), out-of-fold Platt &amp; Temperature scaling, and why a high-AUC classifier can still be dangerously overconfident.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#4</span>
+            <h4>ROC-AUC, Precision-Recall, Lift &amp; Expected-Cost Routing</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Top-bucket replacement lift, high-precision operational gates, and separating early-onset vs. D+2 risk trajectories.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Ranking (AUC) vs. calibration (ECE); why raw accuracy misleads under ~3–14% imbalance; lift curves; expected-cost decision theory decoupling <span class="math">P(y | x)</span> from routing actions (auto-exonerate vs. abstain to human triage).</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#5</span>
+            <h4>Explainability: TreeSHAP &amp; Log-Odds Attribution</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Top-3 per-incident risk drivers in triage logs and causal log-odds sanity audits (verifying memory/filesystem/pipeline precursor signs).</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Additive Shapley attributions in log-odds space, why continuous counts vs. sparse binary event flags distribute SHAP differently, and correlation vs. causation in feature importance.</p>
+        </article>
+      </div>
+
+      <!-- Lab T1.1: Calibration & Temperature Scaling -->
+      <div class="card">
+        <h3>Lab T1.1: Temperature Scaling, Probability Capping &amp; Reliability Diagram</h3>
+        <p class="card-subtitle">
+          Adjust model logit sharpness, apply Temperature Scaling <span class="math">p = &sigma;(z / T)</span>, or impose a hard probability cap to watch how <strong>ECE / NLL</strong> shift while rank-order <strong>ROC-AUC</strong> stays invariant under monotone scaling.
+        </p>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="cal-sharpness">
+                <span>Raw Logit Sharpness (Overconfidence)</span>
+                <span class="control-val" id="cal-sharpness-val">2.0x</span>
+              </label>
+              <input type="range" id="cal-sharpness" min="0.6" max="3.0" step="0.1" value="2.0">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cal-temp">
+                <span>Temperature Scaling (<span class="math">T</span>)</span>
+                <span class="control-val" id="cal-temp-val">1.00</span>
+              </label>
+              <input type="range" id="cal-temp" min="0.50" max="4.00" step="0.05" value="1.00">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cal-cap">
+                <span>Hard Probability Cap (Demonstrates Under-Confidence)</span>
+                <span class="control-val" id="cal-cap-val">1.00</span>
+              </label>
+              <input type="range" id="cal-cap" min="0.35" max="1.00" step="0.05" value="1.00">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-cal-fit-t">Fit Optimal T (Min NLL)</button>
+              <button type="button" class="btn" id="btn-cal-reset">Reset</button>
+            </div>
+
+            <div id="cal-status" class="status-pill status-pill--danger">Overconfident</div>
+          </div>
+
+          <div>
+            <div class="chart-box">
+              <svg id="cal-svg" viewBox="0 0 440 245" aria-label="Calibration Reliability Diagram"></svg>
+              <div class="legend-row">
+                <span class="legend-item"><span class="legend-swatch swatch-sky"></span>Empirical Positive Rate</span>
+                <span class="legend-item"><span class="legend-swatch swatch-teal"></span>Bin Mean Confidence vs. Accuracy</span>
+                <span class="legend-item"><span class="legend-swatch swatch-amber"></span>Perfect Calibration (y = x)</span>
+              </div>
+            </div>
+
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <div class="metric-tile-label">ECE</div>
+                <div class="metric-tile-val" id="cal-ece">0.00%</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">Brier Score</div>
+                <div class="metric-tile-val" id="cal-brier">0.0000</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">NLL (Log-Loss)</div>
+                <div class="metric-tile-val" id="cal-nll">0.0000</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">ROC-AUC</div>
+                <div class="metric-tile-val" id="cal-auc">0.0000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab T1.2: Expected-Cost Risk Gating -->
+      <div class="card">
+        <h3>Lab T1.2: Expected-Cost Decision Theory &amp; Imbalanced Lift</h3>
+        <p class="card-subtitle">
+          Decouple probability estimation <span class="math">P(y | x)</span> from action thresholds: <span class="math">p<sup>*</sup> = C<sub>FP</sub> / (C<sub>FP</sub> + C<sub>FN</sub>)</span> defines the Bayes-optimal cutoff wrapped by an abstention band for human triage.
+        </p>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="cost-base">
+                <span>Base Hardware Failure Rate</span>
+                <span class="control-val" id="cost-base-val">12%</span>
+              </label>
+              <input type="range" id="cost-base" min="0.02" max="0.30" step="0.01" value="0.12">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cost-fn">
+                <span>Missed-Fault Cost (<span class="math">C<sub>FN</sub></span>)</span>
+                <span class="control-val" id="cost-fn-val">15x</span>
+              </label>
+              <input type="range" id="cost-fn" min="1" max="50" step="1" value="15">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cost-fp">
+                <span>False-Dispatch Cost (<span class="math">C<sub>FP</sub></span>)</span>
+                <span class="control-val" id="cost-fp-val">3x</span>
+              </label>
+              <input type="range" id="cost-fp" min="1" max="20" step="1" value="3">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cost-margin">
+                <span>Human-Triage Abstain Margin</span>
+                <span class="control-val" id="cost-margin-val">&plusmn;8%</span>
+              </label>
+              <input type="range" id="cost-margin" min="0.02" max="0.20" step="0.01" value="0.08">
+            </div>
+          </div>
+
+          <div>
+            <div class="readout-box">
+              <div class="readout-label">Bayes-Optimal Cost Threshold <span class="math">p<sup>*</sup></span></div>
+              <div class="readout-value" id="cost-threshold">16.7%</div>
+              <div class="routing-bar" aria-hidden="true">
+                <div class="routing-seg routing-seg--safe" id="cost-zone-safe"></div>
+                <div class="routing-seg routing-seg--abstain" id="cost-zone-abstain"></div>
+                <div class="routing-seg routing-seg--dispatch" id="cost-zone-dispatch"></div>
+              </div>
+              <div class="routing-legend" id="cost-zone-labels"></div>
+            </div>
+
+            <div class="callout" id="cost-imbalance-note"></div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="u2-overview">&larr; Unit 2 Overview</button>
+          <button type="button" class="btn btn-primary" data-goto="u2-tier2">Next: Tier 2 — Fleet Inference &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2 TIER 2 ==================== -->
+    <section id="panel-u2-tier2" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-tier2" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Tier 2 (Topics 6–10)</span>
+        <h2>Statistical Inference for Fleet &amp; Clustered Data</h2>
+        <p>
+          Why textbook IID metrics fail on correlated datacenter outages—and how Design Effect (DEFF), Kish effective sample size, Wilson bounds, Holm-Bonferroni FWER, and H&aacute;jek weights produce honest uncertainty estimates.
+        </p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#6</span>
+            <h4>Clustered Data, ICC, DEFF &amp; Kish <span class="math">n<sub>eff</sub></span></h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> One datacenter power event can trigger 150 switch alerts inside a single incident—not 150 independent samples. Typical fleet clustering yields <span class="math">DEFF &approx; 20–27&times;</span>, shrinking ~100K rows down to a few thousand effective observations.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Intraclass Correlation (ICC), <span class="math">DEFF &approx; 1 + (m &minus; 1) &middot; ICC</span>, Kish's <span class="math">n<sub>eff</sub> = (&Sigma;w)<sup>2</sup> / &Sigma;w<sup>2</sup></span>, inverse-cluster weighting (<span class="math">1 / cluster_size</span>), and naive SE underestimation (<span class="math">&radic;DEFF</span>).</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#7</span>
+            <h4>Two-Way Clustered &amp; Moving-Block Bootstrap</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Comparing candidate model versions across multi-switch fabric waves and correlated outage days.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Resampling whole incident clusters/days/blocks rather than rows, Cameron-Gelbach-Miller (CGM) two-way clustering (<span class="math">max(SE<sub>cluster</sub>, SE<sub>day</sub>)</span>), and moving-block bootstrap for temporal correlation.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#8</span>
+            <h4>Small-Sample Binomial Bounds: Wilson vs. Percentile Bootstrap</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Fixing prospective safety grading where <span class="math">0</span> replacements across <span class="math">n</span> auto-exonerations produced a fake bootstrap <span class="math">UCB95 = 0.0%</span>.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Rule of Three (<span class="math">3 / n</span>), one-sided Wilson score upper confidence bound, and Kish-Wilson effective-<span class="math">n</span> safety bounds (<span class="math">P(fail) &lt; 2%</span>).</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#9</span>
+            <h4>Multiple Testing, Lockbox Discipline &amp; Winner's Curse</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Holm-Bonferroni FWER gates and holding models as exploratory after repeated peeks on the same forward validation window.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Family-Wise Error Rate (FWER), Bonferroni &amp; step-down Holm-Bonferroni correction, adaptive overfitting / post-selection inference, and untouched lockbox evaluation with a 1-peek budget.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#10</span>
+            <h4>Survey Sampling &amp; Horvitz-Thompson / H&aacute;jek Estimation</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Daily reliability audits combining high-risk adversarial cases with probability-sampled routine incidents (SRSWOR).</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Stratified sampling, inclusion probabilities (<span class="math">p<sub>s</sub> = n<sub>s</sub> / N<sub>s</sub></span>), inverse-probability weighting (HT &amp; H&aacute;jek ratio estimators), and why cherry-picked adversarial precision understates true fleet precision.</p>
+        </article>
+      </div>
+
+      <!-- Lab T2.1: Clustered DEFF & Kish-Wilson -->
+      <div class="card">
+        <h3>Lab T2.1: Clustered Fleet DEFF, Kish <span class="math">n<sub>eff</sub></span> &amp; Zero-Failure Wilson Bounds</h3>
+        <p class="card-subtitle">
+          Compare a naive percentile bootstrap (which collapses to <strong>0.00%</strong> at <span class="math">k = 0</span>) and naive row-level Wilson against the <strong>Kish-Wilson effective-<span class="math">n</span></strong> bound against a 2.0% safety cap.
+        </p>
+
+        <div class="grid-sidebar">
+          <div>
+            <div class="btn-row btn-row-lg">
+              <button type="button" class="btn btn-chip active" data-cl-preset="clustered-zero">Zero-Failure Clustered Trap</button>
+              <button type="button" class="btn btn-chip" data-cl-preset="iid">Independent IID Samples</button>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cl-n">
+                <span>Raw Fleet Rows (<span class="math">N</span>)</span>
+                <span class="control-val" id="cl-n-val">10,000</span>
+              </label>
+              <input type="range" id="cl-n" min="200" max="20000" step="200" value="10000">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cl-m">
+                <span>Mean Outage Cluster Size (<span class="math">m</span>)</span>
+                <span class="control-val" id="cl-m-val">25 rows/bug</span>
+              </label>
+              <input type="range" id="cl-m" min="1" max="50" step="1" value="25">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cl-icc">
+                <span>Intraclass Correlation (<span class="math">ICC</span>)</span>
+                <span class="control-val" id="cl-icc-val">0.40</span>
+              </label>
+              <input type="range" id="cl-icc" min="0" max="0.90" step="0.05" value="0.40">
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cl-k">
+                <span>Observed Failures (<span class="math">k</span>)</span>
+                <span class="control-val" id="cl-k-val">0</span>
+              </label>
+              <input type="range" id="cl-k" min="0" max="15" step="1" value="0">
+            </div>
+          </div>
+
+          <div>
+            <div class="metric-tiles" style="margin-top:0; margin-bottom:var(--space-4);">
+              <div class="metric-tile">
+                <div class="metric-tile-label">Design Effect (DEFF)</div>
+                <div class="metric-tile-val" id="cl-deff">10.60x</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">Kish Effective n</div>
+                <div class="metric-tile-val" id="cl-neff">943</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">Naive SE Shrinkage</div>
+                <div class="metric-tile-val" id="cl-se-mult">3.26x</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <svg id="cluster-svg" viewBox="0 0 540 186" aria-label="Safety Upper Confidence Bound Comparison"></svg>
+            </div>
+            <div id="cl-gate-status" class="status-pill status-pill--ok">Passes Safety Cap</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab T2.2: Hajek Survey Sampling & Holm-Bonferroni FWER -->
+      <div class="card">
+        <h3>Lab T2.2: Stratified Audit Precision (H&aacute;jek) &amp; Multiple-Testing FWER</h3>
+        <p class="card-subtitle">
+          Inspect how unweighted adversarial+random audits bias perceived precision, and how repeated test peeks inflate Family-Wise Error Rate without Holm-Bonferroni control.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <h4 style="margin-top:0;">Stratified H&aacute;jek Estimator (14 Adversarial + 6 Random)</h4>
+            <div class="control-group">
+              <label class="control-label" for="ht-n2">
+                <span>Routine Population Size (<span class="math">N<sub>2</sub></span>)</span>
+                <span class="control-val" id="ht-n2-val">500 incidents</span>
+              </label>
+              <input type="range" id="ht-n2" min="100" max="2000" step="50" value="500">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="ht-p1">
+                <span>Adversarial Stratum Precision (<span class="math">n<sub>1</sub> = 14 / 14</span>)</span>
+                <span class="control-val" id="ht-p1-val">40%</span>
+              </label>
+              <input type="range" id="ht-p1" min="0.10" max="0.90" step="0.02" value="0.40">
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="ht-p2">
+                <span>Random Sample Precision (<span class="math">n<sub>2</sub> = 6 / N<sub>2</sub></span>)</span>
+                <span class="control-val" id="ht-p2-val">78%</span>
+              </label>
+              <input type="range" id="ht-p2" min="0.30" max="0.98" step="0.02" value="0.78">
+            </div>
+
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <div class="metric-tile-label">Unweighted Audit</div>
+                <div class="metric-tile-val" id="ht-unweighted">51.4%</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">H&aacute;jek Population Est.</div>
+                <div class="metric-tile-val" id="ht-hajek">77.0%</div>
+              </div>
+            </div>
+            <div class="readout-detail" id="ht-weights" style="margin-top:8px;"></div>
+            <div class="readout-detail" id="ht-bias-gap"></div>
+          </div>
+
+          <div>
+            <h4 style="margin-top:0;">Multiple Peeks &amp; Holm-Bonferroni FWER (&alpha; = 0.05)</h4>
+            <div class="control-group">
+              <label class="control-label" for="fwer-m">
+                <span>Number of Hypothesis Tests / Lockbox Peeks (<span class="math">m</span>)</span>
+                <span class="control-val" id="fwer-m-val">4 tests</span>
+              </label>
+              <input type="range" id="fwer-m" min="1" max="20" step="1" value="4">
+            </div>
+
+            <div class="metric-tiles">
+              <div class="metric-tile">
+                <div class="metric-tile-label">Naive FWER Risk</div>
+                <div class="metric-tile-val" id="fwer-naive">18.5%</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-tile-label">Holm First Cutoff</div>
+                <div class="metric-tile-val" id="fwer-bonf">0.0125</div>
+              </div>
+            </div>
+
+            <div class="callout" id="fwer-holm-note"></div>
+          </div>
+        </div>
+
+        <div class="module-footer-nav">
+          <button type="button" class="btn" data-goto="u2-tier1">&larr; Tier 1: Calibration &amp; Trees</button>
+          <button type="button" class="btn btn-primary" data-goto="u2-tier3">Next: Tier 3 — Drift &amp; Sequences &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2 TIER 3 ==================== -->
+    <section id="panel-u2-tier3" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-tier3" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Tier 3 (Topics 11–15)</span>
+        <h2>Noisy Labels, Missingness, Drift &amp; Event Sequences</h2>
+        <p>
+          Handling imperfect failure taxonomies, non-random telemetry blackouts, distribution shift, right-censored survival outcomes, and unsupervised latent mode discovery.
+        </p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#11</span>
+            <h4>Label Noise, Weak Supervision &amp; Confident Learning</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Bulk SQL/manual re-labeling can corrupt hardware failure tags at high volume; anchoring noisy taxonomy labels to physical 14-day hardware replacement and 30-day recurrence events prevents label poisoning.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Asymmetric / class-conditional label noise, annotator bias &amp; inter-annotator agreement, Confident Learning via out-of-fold probabilities, and anchoring proxy labels to physical outcomes.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#12</span>
+            <h4>Missing Data Mechanisms: MCAR, MAR &amp; MNAR</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Catching collector-pipeline blackouts (e.g., multi-hour ingestion outages) and source-dropout biases tied to override status.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Missing Completely at Random (MCAR), Missing at Random (MAR), Missing Not at Random (MNAR), why "absence of evidence &ne; evidence of absence" during telemetry blackouts, and explicit missingness indicators.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#13</span>
+            <h4>Covariate Shift, Prior Shift &amp; Drift (JSD / KL Divergence)</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Monthly mode mix drift, automated agent re-tagging surges, and install-vs-update fleet regime shifts.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> KL Divergence, symmetric bounded Jensen-Shannon Divergence (<span class="math">JSD &isin; [0, 1]</span> bits), covariate shift (<span class="math">P(X)</span> changes) vs. prior shift (<span class="math">P(Y)</span> changes) vs. concept drift (<span class="math">P(Y | X)</span> changes).</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#14</span>
+            <h4>Event Sequences, Right-Censoring &amp; Maturity Embargoes</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Signed temporal phasing (pre-onset / onset / post-onset), why Markov chains/HMMs degenerate when most outages have &le; 2 masked episodes, and 7d / 15d / 30d outcome maturity embargoes.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Bag-of-n-grams / temporal-window features vs. Markov/HMM/Hawkes point processes, right-censoring (a 2-day-old outage with <span class="math">swap = 0</span> is unobserved, not negative), and embargoed temporal cross-validation.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#15</span>
+            <h4>Unsupervised Clustering &amp; Latent Discovery</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Discovering latent sub-clusters inside catch-all indeterminate buckets and merging near-duplicate hardware fault modes.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> TF-IDF weighting, cosine similarity on sparse token vectors, Leiden / Louvain graph community detection, Non-negative Matrix Factorization (NMF), Adjusted Rand Index (ARI) stability across time, and conditional entropy reduction.</p>
+        </article>
+      </div>
+
+      <!-- Lab T3.1 & T3.2 -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lab T3.1: Distribution Drift (KL vs. JSD)</h3>
+          <p class="card-subtitle">Compare baseline fleet mix <span class="math">P</span> against live mix <span class="math">Q</span>. Notice how zero support breaks KL (<span class="math">&infin;</span>) while JSD stays symmetric and bounded in <span class="math">[0, 1]</span> bits.</p>
+
+          <div class="btn-row btn-row-lg">
+            <button type="button" class="btn btn-chip active" data-drift-preset="stable">Stable Baseline</button>
+            <button type="button" class="btn btn-chip" data-drift-preset="surge">Prior Shift Surge</button>
+            <button type="button" class="btn btn-chip" data-drift-preset="zero">Zero-Support Spike</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="drift-q0"><span>Power / PSU</span><span class="control-val" id="drift-q0-val">35.0%</span></label>
+            <input type="range" id="drift-q0" min="0" max="80" step="1" value="35">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="drift-q1"><span>Optic / Link</span><span class="control-val" id="drift-q1-val">25.0%</span></label>
+            <input type="range" id="drift-q1" min="0" max="80" step="1" value="25">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="drift-q2"><span>Switch ASIC</span><span class="control-val" id="drift-q2-val">25.0%</span></label>
+            <input type="range" id="drift-q2" min="0" max="80" step="1" value="25">
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="drift-q3"><span>Config / SW</span><span class="control-val" id="drift-q3-val">15.0%</span></label>
+            <input type="range" id="drift-q3" min="0" max="80" step="1" value="15">
+          </div>
+
+          <div class="chart-box">
+            <svg id="drift-svg" viewBox="0 0 460 190" aria-label="Baseline P vs Current Q Distribution"></svg>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch swatch-muted"></span>Baseline P</span>
+              <span class="legend-item"><span class="legend-swatch swatch-teal"></span>Current Q (Normalized)</span>
+            </div>
+          </div>
+
+          <div class="metric-tiles">
+            <div class="metric-tile">
+              <div class="metric-tile-label">JSD (Bits)</div>
+              <div class="metric-tile-val" id="drift-jsd">0.0000</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">KL(P || Q)</div>
+              <div class="metric-tile-val" id="drift-kl-pq">0.0000</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">KL(Q || P)</div>
+              <div class="metric-tile-val" id="drift-kl-qp">0.0000</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">TVD</div>
+              <div class="metric-tile-val" id="drift-tvd">0.0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Lab T3.2: Right-Censoring &amp; Maturity Embargoes</h3>
+          <p class="card-subtitle">
+            When predicting 14-day physical hardware replacements (true mature rate = <strong>15.0%</strong>), immature incidents appear artificially safe because replacements have not yet happened.
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="censor-day">
+              <span>Observation Age Since Incident Onset</span>
+              <span class="control-val" id="censor-day-val">Day 2</span>
+            </label>
+            <input type="range" id="censor-day" min="1" max="30" step="1" value="2">
+          </div>
+
+          <div class="readout-box">
+            <div class="readout-label">Apparent Replacement Rate Observed So Far (vs. 15.0% True Mature Rate)</div>
+            <div class="readout-value" id="censor-apparent">4.9%</div>
+            <div class="censor-track" aria-hidden="true">
+              <div class="censor-fill" id="censor-bar-fill"></div>
+            </div>
+            <div class="readout-detail" id="censor-missing">67% of eventual swaps unobserved</div>
+          </div>
+
+          <div id="censor-status" class="status-pill status-pill--warn">Embargoed</div>
+
+          <div class="callout callout-warn">
+            <strong>Why Embargoes Matter:</strong> Training on unembargoed incidents (<span class="math">&lt; 14</span> days old) teaches a classifier that recent failures never need hardware swaps—systematically biasing predictions downward in live production.
+          </div>
+
+          <div class="module-footer-nav">
+            <button type="button" class="btn" data-goto="u2-tier2">&larr; Tier 2: Fleet Inference</button>
+            <button type="button" class="btn btn-primary" data-goto="u2-tier4">Next: Tier 4 — Causality &amp; Systems &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2 TIER 4 ==================== -->
+    <section id="panel-u2-tier4" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-tier4" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Tier 4 (Topics 16–18)</span>
+        <h2>Causality, Leakage &amp; Practical ML Systems</h2>
+        <p>
+          What separates a shadow model that looks impressive offline from a reliable production decision system: causal point-in-time hygiene, selective abstention on OOD hardware, and Goodhart-proof evaluation.
+        </p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#16</span>
+            <h4>Target Leakage, Temporal Leakage &amp; Train/Serve Skew</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Banning post-onset configuration changes, remediation swap flags, and mutable host-history counters, while enforcing 1:1 timestamp parity between offline batch and live streaming pipelines.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Causal DAGs (cause &rarr; outage &rarr; remediation effect), look-ahead bias, point-in-time feature joins, and strict train/serve parity.</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#17</span>
+            <h4>Out-of-Distribution (OOD) Detection &amp; Selective Prediction</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Emerging hardware SKU guards and routing empty-timeline incidents to human triage rather than confident automation.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Selective classification (risk-coverage curves) and distinguishing <em>epistemic</em> uncertainty (low-support emerging hardware) from <em>aleatoric</em> uncertainty (genuinely ambiguous empty timelines).</p>
+        </article>
+
+        <article class="topic-card">
+          <div class="topic-header">
+            <span class="topic-num-pill">#18</span>
+            <h4>Goodhart's Law &amp; Blinded Evaluation</h4>
+          </div>
+          <p class="topic-meta-line"><strong>Where applied:</strong> Two-pass blinded evaluation to remove automated-judge anchoring bias and anti-gaming guardrails around promotion metrics.</p>
+          <p class="topic-meta-line"><strong>What to study:</strong> Goodhart's Law ("when a measure becomes a target, it ceases to be a good measure"), experimenter/anchoring bias, and pre-registered ablation protocols.</p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Lab T4.1: Selective Prediction (Risk-Coverage Curve)</h3>
+          <p class="card-subtitle">Trade automation coverage against residual error by abstaining on ambiguous or OOD incidents.</p>
+
+          <div class="control-group">
+            <label class="control-label" for="sel-abstain">
+              <span>Abstention Rate (Routed to Human Triage)</span>
+              <span class="control-val" id="sel-abstain-val">20%</span>
+            </label>
+            <input type="range" id="sel-abstain" min="0" max="60" step="5" value="20">
+          </div>
+
+          <label class="checkbox-control" for="sel-ood-guard">
+            <input type="checkbox" id="sel-ood-guard" checked>
+            <span>Enable OOD &amp; Empty-Timeline Guard</span>
+          </label>
+
+          <div class="chart-box">
+            <svg id="risk-cov-svg" viewBox="0 0 440 205" aria-label="Selective Prediction Risk-Coverage Curve"></svg>
+          </div>
+
+          <div class="metric-tiles">
+            <div class="metric-tile">
+              <div class="metric-tile-label">Coverage</div>
+              <div class="metric-tile-val" id="sel-coverage">80%</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Auto Error Rate</div>
+              <div class="metric-tile-val" id="sel-error">10.7%</div>
+            </div>
+            <div class="metric-tile">
+              <div class="metric-tile-label">Risk Prevented</div>
+              <div class="metric-tile-val" id="sel-triaged">58%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Lab T4.2: Causal Leakage &amp; OOD Feature Audit</h3>
+          <p class="card-subtitle">Classify each candidate signal before promotion to live serving.</p>
+
+          <div class="leakage-list" id="leakage-audit-list"></div>
+
+          <div class="module-footer-nav">
+            <button type="button" class="btn" data-goto="u2-tier3">&larr; Tier 3: Drift &amp; Sequences</button>
+            <button type="button" class="btn btn-primary" data-goto="u2-assess">Next: Unit 2 Assessment &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIT 2 ASSESSMENT ==================== -->
+    <section id="panel-u2-assess" class="module-panel" role="tabpanel" aria-labelledby="tab-u2-assess" hidden>
+      <div class="module-hero">
+        <span class="module-tag">Unit 2 &bull; Coursework Assessment</span>
+        <h2>Applied Reliability ML &amp; Statistical Inference Self-Check</h2>
+        <p>
+          Test your mastery across all four tiers (hierarchical probability, calibration vs. AUC, DEFF &amp; Kish-Wilson bounds, H&aacute;jek estimation, drift/MNAR, right-censoring, and causal leakage).
+        </p>
+      </div>
+
+      <div class="quiz-score-banner" id="u2-quiz-score-banner" aria-live="polite">
+        <div>
+          <div class="quiz-score-main" id="u2-quiz-score-text">Score: 0 / 8 correct (0 of 8 answered)</div>
+          <div class="quiz-score-sub" id="u2-quiz-score-sub">Select an option on each question below to check your understanding.</div>
+        </div>
+      </div>
+
+      <div id="u2-quiz-container"></div>
+
+      <div class="card quiz-footer-card">
+        <div>
+          <strong class="quiz-footer-title">Review a lab or practice again?</strong>
+          <div class="quiz-footer-sub">Jump back to any Tier or reset your Unit 2 assessment answers.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-u2-reset-quiz">Reset Answers</button>
+          <button type="button" class="btn btn-primary" data-goto="u2-tier1">Open Tier 1 Labs</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
-    <span>Unit 1: Foundations &amp; Interpretations of Probability</span>
+    <span>Unit 1: Foundations of Probability &bull; Unit 2: Applied Probability &amp; Reliability ML</span>
     <span>Self-paced static coursework &bull; Progress saved locally in browser</span>
   </footer>
 
